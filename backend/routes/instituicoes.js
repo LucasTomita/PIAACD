@@ -1,13 +1,20 @@
 const express = require('express');
 const Instituicao = require('../models/Instituicao');
-const { autenticar } = require('../middleware/auth');
+const {
+  autenticar,
+  autorizar
+} = require('../middleware/auth');
 
 const router = express.Router();
 
 const MATERIAIS = ['PLA', 'PETG', 'ABS', 'TPU'];
 
 // CADASTRAR (ou atualizar) a instituição/impressora de quem está logado
-router.post('/', autenticar, async (req, res) => {
+router.post(
+  '/',
+  autenticar,
+  autorizar('ADM', 'MAUA'),
+  async (req, res) => {
   try {
     const { instituicao, impressora, horas, materiais, cidade, contato } = req.body;
 
@@ -35,7 +42,11 @@ router.post('/', autenticar, async (req, res) => {
 });
 
 // A instituição de quem está logado (o painel usa para saber se mostra o botão "Aceitar")
-router.get('/minha', autenticar, async (req, res) => {
+router.get(
+  '/minha',
+  autenticar,
+  autorizar('ADM', 'MAUA'),
+  async (req, res) => {
   try {
     const minha = await Instituicao.findOne({ usuario: req.usuario.id });
     if (!minha) {

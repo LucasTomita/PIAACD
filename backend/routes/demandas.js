@@ -2,7 +2,10 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Demanda = require('../models/Demanda');
 const Instituicao = require('../models/Instituicao');
-const { autenticar } = require('../middleware/auth');
+const {
+  autenticar,
+  autorizar
+} = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -14,7 +17,11 @@ function comPessoas(consulta) {
 }
 
 // CRIAR PEDIDO
-router.post('/', autenticar, async (req, res) => {
+router.post(
+  '/',
+  autenticar,
+  autorizar('ADM', 'AACD'),
+  async (req, res) => {
   try {
     const { caso, tipo, material, volume, cidade, urgencia } = req.body;
 
@@ -59,7 +66,11 @@ router.get('/', autenticar, async (req, res) => {
 });
 
 // A INSTITUIÇÃO ACEITA UM PEDIDO
-router.patch('/:id/aceitar', autenticar, async (req, res) => {
+router.patch(
+  '/:id/aceitar',
+  autenticar,
+  autorizar('ADM', 'MAUA'),
+  async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(404).json({ message: 'Pedido não encontrado.' });
