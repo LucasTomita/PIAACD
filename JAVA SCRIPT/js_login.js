@@ -1,60 +1,46 @@
+// Coisas que todas as telas usam.
+// Se o site e a API estiverem em outro endereço, troque a API_URL.
+const API_URL = 'http://localhost:3000';
 
-const form = document.querySelector('form');
-const msg = document.getElementById('mensagem');
+function pegarToken() {
+  return localStorage.getItem('token');
+}
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
+// Chame no começo das telas que exigem login
+function exigirLogin() {
+  if (!pegarToken()) {
+    window.location.href = 'tela_login.html';
+  }
+}
 
-  const email = document.getElementById('email').value.trim();
-  const senha = document.getElementById('senha').value;
+function sair() {
+  localStorage.clear();
+  window.location.href = 'tela_login.html';
+}
 
-  msg.textContent = '';
+// fetch que já manda o token junto
+async function chamarApi(caminho, opcoes = {}) {
+  const resposta = await fetch(API_URL + caminho, {
+    ...opcoes,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + pegarToken(),
+      ...(opcoes.headers || {})
+    }
+  });
 
-  if (!email || !senha) {
-    msg.textContent = 'Preencha todos os campos!';
-    return;
+  const dados = await resposta.json();
+
+  // Token vencido ou inválido: volta para o login
+  if (resposta.status === 401) {
+    sair();
   }
 
-  try {
-    const res = await fetch('http://localhost:3000/auth/login', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ email, senha })
-    });
+  return { ok: resposta.ok, dados };
+}
 
-    const data = await res.json();
-
-    if (!res.ok) {
-      msg.textContent = data.message || 'Erro ao fazer login.';
-      return;
-    }
-
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('role', data.role);
-    localStorage.setItem('nomeUsuario', data.nome);
-
-    msg.textContent = 'Login realizado com sucesso!';
-
-    const paginas = {
-      ADM: 'tela_inicio_ADM.html',
-      AACD: 'tela_inicio_AACD.html',
-      MAUA: 'tela_inicio_MAUA.html'
-    };
-
-    const destino = paginas[data.role];
-
-    if (!destino) {
-      localStorage.clear();
-      msg.textContent = 'Perfil de usuário inválido.';
-      return;
-    }
-
-    window.location.href = destino;
-
-  } catch (err) {
-    console.error(err);
-    msg.textContent = 'Erro ao conectar com o servidor.';
-  }
-});
+// Mostra uma mensagem de erro ou sucesso embaixo do formulário
+function mostrarMensagem(elemento, texto, ok) {
+  elemento.textContent = texto;
+  elemento.style.color = ok ? '#16a34a' : '#dc3545';
+}
