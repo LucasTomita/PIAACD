@@ -188,3 +188,46 @@ textarea:focus {
     .linha { grid-template-columns: 1fr; gap: 0; }
     .pagina h1 { font-size: 1.6rem; }
 }
+
+.menu {
+    width: 100%;          
+}
+
+.menu .sair {
+    margin-left: auto;    
+}
+
+.menu button.sair {
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: #475569;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu button.sair:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+/* No celular, o Sair volta a ficar centralizado com os outros */
+@media (max-width: 700px) {
+    .menu .sair {
+        margin-left: 0;
+    }
+}
+/* ===== Botão Sair em vermelho ===== */
+.menu a.sair,
+.menu a.sair:visited {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.menu a.sair:hover {
+    background-color: #bb2d3b;
+    color: #ffffff;
+}
