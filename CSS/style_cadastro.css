@@ -260,3 +260,31 @@ body {
     background-color: #bb2d3b;
     color: #ffffff;
 }
+
+/* ===== Logo na barra ===== */
+.topo {
+    align-items: center;      /* logo e menu alinhados ao meio */
+}
+
+.logo {
+    height: 36px;
+    width: auto;              /* mantém a proporção da imagem */
+    margin-right: 24px;
+    flex-shrink: 0;
+}
+
+.menu {
+    flex: 1;                  /* o menu ocupa o resto da barra */
+}
+
+@media (max-width: 700px) {
+    .logo {
+        height: 28px;
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+
+    .topo {
+        flex-direction: column;
+    }
+}

@@ -172,3 +172,19 @@ body {
 #mensagem:empty {
     display: none;
 }
+
+/* ===== Logo no canto superior esquerdo ===== */
+.logo {
+    position: fixed;     /* fica no canto sem mexer no card */
+    top: 24px;
+    left: 64px;
+    height: 72px;        /* mesmo tamanho do logo da barra */
+    width: auto;
+}
+
+@media (max-width: 700px) {
+    .logo-login {
+        left: 16px !important;
+        height: 28px !important;
+    }
+}
