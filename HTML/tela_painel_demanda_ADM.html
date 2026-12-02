@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="../css/style_painel_demanda_ADM.css" />
+  <title>Painel de demanda</title>
+</head>
+<body>
+
+  <header class="topo">
+    <img src="../img/Logo_AACD_x_MAUA.png" alt="AACD x Instituto Mauá de Tecnologia" class="logo" />
+    <nav class="menu">
+      <a href="tela_inicio_ADM.html">Início</a>
+      <a href="tela_demanda_ADM.html">Cadastrar demanda</a>
+      <a href="tela_cadastro_impressora_ADM.html">Cadastrar impressora/instituição</a>
+      <a href="tela_painel_demanda_ADM.html" class="ativo">Painel de demanda</a>
+      <a href="tela_cadastro.html">Cadastrar usuário</a>
+      <a href="tela_login.html" class="sair" id="sair">Sair</a>
+    </nav>
+  </header>
+
+  <main class="pagina">
+    <h1>Painel de demanda</h1>
+
+    <ul id="pedidos" class="pedidos"></ul>
+
+    <p id="vazio" class="vazio" hidden>Nenhum pedido ainda.</p>
+  </main>
+
+  <script src="../javascript/painel.js"></script>
+</body>
+</html>

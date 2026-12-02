@@ -1,6 +1,4 @@
-*, *::before, *::after {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
     height: 100%;
@@ -173,12 +171,11 @@ body {
     display: none;
 }
 
-/* ===== Logo no canto superior esquerdo ===== */
 .logo {
-    position: fixed;     /* fica no canto sem mexer no card */
+    position: fixed;     
     top: 24px;
     left: 64px;
-    height: 72px;        /* mesmo tamanho do logo da barra */
+    height: 72px;        
     width: auto;
 }
 

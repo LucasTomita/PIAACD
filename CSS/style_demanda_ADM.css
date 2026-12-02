@@ -1,4 +1,4 @@
-*, *::before, *::after { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -205,13 +205,13 @@ textarea:focus {
     color: #0f172a;
 }
 
-/* No celular, o Sair volta a ficar centralizado com os outros */
+
 @media (max-width: 700px) {
     .menu .sair {
         margin-left: 0;
     }
 }
-/* ===== Botão Sair em vermelho ===== */
+
 .menu a.sair,
 .menu a.sair:visited {
     background-color: #dc3545;
@@ -223,20 +223,19 @@ textarea:focus {
     color: #ffffff;
 }
 
-/* ===== Logo na barra ===== */
 .topo {
-    align-items: center;      /* logo e menu alinhados ao meio */
+    align-items: center;      
 }
 
 .logo {
     height: 36px;
-    width: auto;              /* mantém a proporção da imagem */
+    width: auto;              
     margin-right: 24px;
     flex-shrink: 0;
 }
 
 .menu {
-    flex: 1;                  /* o menu ocupa o resto da barra */
+    flex: 1;                  
 }
 
 @media (max-width: 700px) {
