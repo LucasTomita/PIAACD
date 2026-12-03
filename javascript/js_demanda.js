@@ -25,7 +25,7 @@ form.addEventListener('submit', async (event) => {
     if (ok) {
       mostrarMensagem(msg, 'Demanda publicada! Indo para o painel...', true);
       setTimeout(() => {
-        window.location.href = 'tela_painel.html';
+        window.location.href = telaPainel();
       }, 1000);
     } else {
       mostrarMensagem(msg, resposta.message || 'Erro ao publicar a demanda.', false);

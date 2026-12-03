@@ -1,13 +1,16 @@
+// Painel de demanda: mostra os pedidos que estão no banco.
+// Serve para as telas tela_painel_demanda_ADM / _AACD / _MAUA.
 exigirLogin();
 
-const lista = document.getElementById('lista');
-const aviso = document.getElementById('aviso');
+const role = localStorage.getItem('role');
+const lista = document.getElementById('pedidos');
+const vazio = document.getElementById('vazio');
 
 const NOMES_TIPO = { mao: 'Mão', braco: 'Braço', perna: 'Perna', pe: 'Pé' };
-const NOMES_URGENCIA = { baixa: 'Baixa', media: 'Média', alta: 'Alta' };
+const NOMES_URGENCIA = { baixa: 'baixa', media: 'média', alta: 'alta' };
 
-let filtroAtual = '';
-let minhaInstituicao = null; // fica preenchida se a pessoa cadastrou uma impressora
+// Fica preenchida se a pessoa cadastrou uma impressora (só ADM e MAUA podem)
+let minhaInstituicao = null;
 
 // Cria um elemento de texto (textContent evita rodar HTML digitado pelos usuários)
 function criar(tag, texto, classe) {
@@ -17,64 +20,71 @@ function criar(tag, texto, classe) {
   return el;
 }
 
-function montarCard(demanda) {
-  const card = document.createElement('div');
-  card.className = 'pedido';
+function montarItem(demanda) {
+  const li = document.createElement('li');
 
-  card.appendChild(criar('h3', demanda.caso));
-  card.appendChild(criar('span', NOMES_URGENCIA[demanda.urgencia] + ' urgência', 'urgencia ' + demanda.urgencia));
+  li.appendChild(criar('strong', demanda.caso));
 
   const detalhes = [
-    'Prótese: ' + NOMES_TIPO[demanda.tipo],
-    'Material: ' + demanda.material,
-    'Volume: ' + (demanda.volume ? demanda.volume + ' g' : 'não informado'),
-    'Cidade: ' + demanda.cidade,
-    'Pedido por: ' + (demanda.solicitante ? demanda.solicitante.nome : 'desconhecido')
-  ];
-  detalhes.forEach((texto) => card.appendChild(criar('p', texto)));
+    NOMES_TIPO[demanda.tipo],
+    demanda.material,
+    demanda.volume ? demanda.volume + ' g' : null,
+    demanda.cidade,
+    demanda.solicitante ? 'pedido por ' + demanda.solicitante.nome : null
+  ].filter(Boolean);
+  li.appendChild(criar('span', detalhes.join(' · '), 'detalhes'));
+
+  li.appendChild(
+    criar('span', 'Urgência ' + NOMES_URGENCIA[demanda.urgencia], 'urgencia urg-' + demanda.urgencia)
+  );
+
+  const acoes = document.createElement('div');
+  acoes.className = 'acoes';
 
   if (demanda.status === 'aceita') {
     // Mostra qual instituição pegou o pedido
     const quem = demanda.aceitaPor
       ? demanda.aceitaPor.instituicao + ' (' + demanda.aceitaPor.cidade + ')'
       : 'uma instituição';
-    card.appendChild(criar('p', 'Aceito por ' + quem, 'aceito'));
-  } else {
-    card.appendChild(criar('p', 'Aguardando uma instituição', 'aguardando'));
-
+    acoes.appendChild(criar('span', 'Aceito por ' + quem, 'aceito'));
+  } else if (minhaInstituicao) {
     // Só quem cadastrou impressora vê o botão de aceitar
-    if (minhaInstituicao) {
-      const botao = criar('button', 'Aceitar pedido', 'btn-aceitar');
-      botao.addEventListener('click', () => aceitar(demanda._id));
-      card.appendChild(botao);
-    }
+    const botao = criar('button', 'Aceitar', 'acao acao-aceitar');
+    botao.type = 'button';
+    botao.addEventListener('click', () => aceitar(demanda._id));
+    acoes.appendChild(botao);
+  } else {
+    acoes.appendChild(criar('span', 'Aguardando instituição', 'detalhes'));
   }
 
-  return card;
+  li.appendChild(acoes);
+  return li;
 }
 
 async function carregar() {
-  aviso.textContent = '';
   lista.innerHTML = '';
+  vazio.hidden = true;
 
   try {
-    const caminho = filtroAtual ? '/demandas?status=' + filtroAtual : '/demandas';
-    const { ok, dados } = await chamarApi(caminho);
+    const { ok, dados } = await chamarApi('/demandas');
 
     if (!ok) {
-      aviso.textContent = dados.message || 'Erro ao carregar os pedidos.';
+      vazio.textContent = dados.message || 'Erro ao carregar os pedidos.';
+      vazio.hidden = false;
       return;
     }
 
     if (dados.length === 0) {
-      aviso.textContent = 'Nenhum pedido por aqui ainda.';
+      vazio.textContent = 'Nenhum pedido ainda.';
+      vazio.hidden = false;
       return;
     }
 
-    dados.forEach((demanda) => lista.appendChild(montarCard(demanda)));
+    dados.forEach((demanda) => lista.appendChild(montarItem(demanda)));
   } catch (err) {
     console.error(err);
-    aviso.textContent = 'Erro ao conectar com o servidor.';
+    vazio.textContent = 'Erro ao conectar com o servidor.';
+    vazio.hidden = false;
   }
 }
 
@@ -88,22 +98,15 @@ async function aceitar(id) {
   carregar();
 }
 
-document.querySelectorAll('.filtro').forEach((botao) => {
-  botao.addEventListener('click', () => {
-    document.querySelectorAll('.filtro').forEach((b) => b.classList.remove('ativo'));
-    botao.classList.add('ativo');
-    filtroAtual = botao.dataset.status;
-    carregar();
-  });
-});
-
 // Primeiro descobre se a pessoa tem impressora cadastrada, depois mostra os pedidos
 async function iniciar() {
-  try {
-    const { ok, dados } = await chamarApi('/instituicoes/minha');
-    if (ok) minhaInstituicao = dados;
-  } catch (err) {
-    console.error(err);
+  if (role === 'ADM' || role === 'MAUA') {
+    try {
+      const { ok, dados } = await chamarApi('/instituicoes/minha');
+      if (ok) minhaInstituicao = dados;
+    } catch (err) {
+      console.error(err);
+    }
   }
   carregar();
 }

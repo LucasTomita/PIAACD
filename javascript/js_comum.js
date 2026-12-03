@@ -13,6 +13,17 @@ function exigirLogin() {
   }
 }
 
+// Tela do painel de cada tipo de usuário (ADM, AACD ou MAUA)
+function telaPainel() {
+  return 'tela_painel_demanda_' + (localStorage.getItem('role') || 'ADM') + '.html';
+}
+
+// O link "Sair" do menu apaga a sessão guardada no navegador
+document.addEventListener('DOMContentLoaded', () => {
+  const botaoSair = document.getElementById('sair');
+  if (botaoSair) botaoSair.addEventListener('click', () => localStorage.clear());
+});
+
 function sair() {
   localStorage.clear();
   window.location.href = 'tela_login.html';
