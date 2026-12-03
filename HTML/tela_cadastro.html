@@ -39,10 +39,18 @@
 
             <div class="campo-senha d-flex align-items-center mb-4 p-2 rounded bg-light">
                  <img class="icone-senha me-2" src="../img/senha_icone.png" alt="user_senha" />
-                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required class="form-control" />
+                <input type="password" id="senha" name="senha" placeholder="Senha (mínimo 8 caracteres)" required class="form-control" />
             </div>
 
+            <select id="role" required style="width:100%;padding:12px;margin-bottom:16px;border:1px solid #e2e8f0;border-radius:10px;font-size:1rem;background:#fff;">
+                <option value="">Tipo de usuário...</option>
+                <option value="AACD">AACD (solicita próteses)</option>
+                <option value="MAUA">MAUA (tem impressora 3D)</option>
+                <option value="ADM">ADM (administrador)</option>
+            </select>
+
             <button class="Botao btn btn-danger w-100" type="submit">Cadastrar</button>
+            <p id="mensagem" style="margin-top:14px;font-size:0.9rem;text-align:center;"></p>
         </form>
     </div>
 
@@ -51,6 +59,7 @@
         <div vw-plugin-wrapper>
           <div class="vw-plugin-top-wrapper"></div>
         </div>
+            <script src="../javascript/js_comum.js"></script>
             <script src="../javascript/js_cadastrar.js"></script>
       </div>
       <script>
