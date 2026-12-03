@@ -39,6 +39,21 @@ router.post(
   }
 });
 
+router.get(
+  '/',
+  autenticar,
+  autorizar('ADM'),
+  async (req, res) => {
+  try {
+    const todas = await Instituicao.find()
+      .sort({ createdAt: -1 })
+      .populate('usuario', 'nome');
+    res.json(todas);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Erro no servidor.' });
+  }
+});
 
 router.get(
   '/minha',

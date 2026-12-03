@@ -1,9 +1,12 @@
+// Impressoras cadastradas.
+// ADM vê todas as instituições; MAUA vê só a sua.
 exigirLogin();
 
 const role = localStorage.getItem('role');
 const lista = document.getElementById('impressoras');
 const vazio = document.getElementById('vazio');
 
+// Cria um elemento de texto (textContent evita rodar HTML digitado pelos usuários)
 function criar(tag, texto, classe) {
   const el = document.createElement(tag);
   el.textContent = texto;
@@ -33,6 +36,7 @@ function montarCartao(inst) {
   (inst.materiais || []).forEach((m) => materiais.appendChild(criar('span', m, 'material')));
   li.appendChild(materiais);
 
+  // O ADM também vê qual conta cadastrou
   if (inst.usuario && inst.usuario.nome) {
     li.appendChild(criar('p', 'Cadastrada por ' + inst.usuario.nome, 'responsavel'));
   }
