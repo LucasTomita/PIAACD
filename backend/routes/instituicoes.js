@@ -9,7 +9,6 @@ const router = express.Router();
 
 const MATERIAIS = ['PLA', 'PETG', 'ABS', 'TPU'];
 
-// CADASTRAR (ou atualizar) a instituição/impressora de quem está logado
 router.post(
   '/',
   autenticar,
@@ -27,7 +26,6 @@ router.post(
       return res.status(400).json({ message: 'Escolha pelo menos um material.' });
     }
 
-    // Se a pessoa já tinha cadastrado, atualiza; se não, cria
     const salva = await Instituicao.findOneAndUpdate(
       { usuario: req.usuario.id },
       { instituicao, impressora, horas, materiais: materiaisValidos, cidade, contato },
@@ -41,7 +39,7 @@ router.post(
   }
 });
 
-// A instituição de quem está logado (o painel usa para saber se mostra o botão "Aceitar")
+
 router.get(
   '/minha',
   autenticar,

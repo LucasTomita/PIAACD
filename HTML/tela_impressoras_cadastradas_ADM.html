@@ -11,7 +11,7 @@
   <header class="topo">
     <img src="../img/Logo_AACD_x_MAUA.png" alt="AACD x Instituto Mauá de Tecnologia" class="logo" />
     <nav class="menu">
-      <a href="tela_inicio_ADM.html" class="ativo">Início</a>
+      <a href="tela_inicio_ADM.html">Início</a>
       <a href="tela_demanda_ADM.html">Cadastrar demanda</a>
       <a href="tela_cadastro_impressora_ADM.html">Cadastrar impressora/instituição</a>
       <a href="tela_painel_demanda_ADM.html">Painel de demanda</a>
@@ -20,3 +20,17 @@
       <a href="tela_login.html" class="sair" id="sair">Sair</a>
     </nav>
   </header>
+
+  <main class="pagina">
+    <h1>Impressoras cadastradas</h1>
+    <p class="subtitulo">Instituições que têm impressora 3D disponível.</p>
+
+    <ul id="impressoras" class="impressoras"></ul>
+
+    <p id="vazio" class="vazio" hidden>Nenhuma impressora cadastrada ainda.</p>
+  </main>
+
+  <script src="../javascript/js_comum.js"></script>
+  <script src="../javascript/js_impressoras_cadastradas.js"></script>
+</body>
+</html>
